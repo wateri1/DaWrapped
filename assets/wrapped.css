@@ -1,0 +1,181 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000000;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ===== Full-Height Edge-to-Edge Container ===== */
+.app-shell {
+  width: 100vw;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000000;
+  overflow: hidden;
+}
+
+.story-stage {
+  position: relative;
+  height: 100dvh;
+  aspect-ratio: 9 / 16;
+  max-width: 100vw;
+  overflow: hidden;
+  background: #000000;
+  touch-action: pan-y;
+}
+
+/* Mobile & portrait screens: 100% fullscreen from top edge to bottom edge */
+@media (max-width: 640px), (max-aspect-ratio: 9 / 14) {
+  .story-stage {
+    width: 100vw;
+    height: 100dvh;
+    aspect-ratio: auto;
+  }
+}
+
+/* ===== Slides (100% Fullscreen Video / Image) ===== */
+.slides-layer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.26s ease;
+  pointer-events: none;
+  background: #000000;
+}
+
+.slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.slide-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Subtle top fade ONLY so thin white progress bars stay visible on bright cards */
+.top-fade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0) 100%);
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* ===== Minimal Stories HUD (Progress Bar + Pause & Music Only) ===== */
+.story-hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.progress-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+  pointer-events: auto;
+}
+
+.progress-seg {
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.32);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: #ffffff;
+  will-change: width;
+}
+
+.progress-seg.is-done .progress-fill {
+  width: 100% !important;
+}
+
+.hud-controls {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background 0.16s ease, transform 0.16s ease;
+}
+
+.hud-icon-btn:active {
+  transform: scale(0.92);
+  background: rgba(0, 0, 0, 0.55);
+}
+
+/* Tap Zones: Left 35% Prev / Right 65% Next */
+.tap-zones {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: flex;
+}
+
+.tap-zone-prev {
+  width: 35%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.tap-zone-next {
+  width: 65%;
+  height: 100%;
+  cursor: pointer;
+}
