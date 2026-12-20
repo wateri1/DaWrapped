@@ -582,6 +582,10 @@
           img.alt = s.title || `Слайд ${idx + 1}`;
           slideEl.innerHTML = '';
           slideEl.appendChild(img);
+          if (s.anim === 'cover26') {
+            const ctrl = attachCover26Motion(slideEl, img);
+            motionControllers.set(idx, ctrl);
+          }
         }
       });
       slideEl.appendChild(video);
