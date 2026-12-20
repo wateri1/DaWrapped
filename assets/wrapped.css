@@ -77,6 +77,17 @@ body {
   display: block;
 }
 
+.slide-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  pointer-events: none;
+}
+
 /* Subtle top fade ONLY so thin white progress bars stay visible on bright cards */
 .top-fade {
   position: absolute;
