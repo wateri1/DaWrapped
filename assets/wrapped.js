@@ -625,30 +625,31 @@
     };
   }
 
-  // ----- CARD 3: Channels & Creatives (Orbiting neon square comet + liquid ribbon glow + dark edge stars) -----
-  function attachChannelsMotion(slideEl, imgEl) {
+  // ----- CARD 3 / 5: Channels & Creatives (Orbiting neon square comet + liquid ribbon glow + dark edge stars) -----
+  function attachChannelsMotion(slideEl, imgEl, isTall = false) {
     const { ctx } = createSlideCanvas(slideEl);
     let ready = false;
     let hasMask = false;
     let centerTextCanvas = null;
 
-    // Exact square frame bounds across all 9 clients (~105..651 x 298..856)
-    const SQ_X = 104;
-    const SQ_Y = 298;
-    const SQ_W = 548;
-    const SQ_H = 558;
+    const SQ_X = isTall ? 110 : 104;
+    const SQ_Y = isTall ? 178 : 298;
+    const SQ_W = isTall ? 536 : 548;
+    const SQ_H = isTall ? 748 : 558;
     const PERIM = (SQ_W + SQ_H) * 2;
 
     const twinkles = [
-      { x: 222, y: 196, r: 14, color: '#ffe57f', speed: 2.1, phase: 0.4 },
-      { x: 64, y: 318, r: 17, color: '#ffffff', speed: 1.9, phase: 1.5 },
-      { x: 66, y: 540, r: 14, color: '#7dd3fc', speed: 2.3, phase: 0.9 },
+      { x: 222, y: isTall ? 105 : 196, r: 14, color: '#ffe57f', speed: 2.1, phase: 0.4 },
+      { x: 56, y: 318, r: 17, color: '#ffffff', speed: 1.9, phase: 1.5 },
+      { x: 58, y: 540, r: 14, color: '#7dd3fc', speed: 2.3, phase: 0.9 },
       { x: 702, y: 468, r: 15, color: '#ffe57f', speed: 2.0, phase: 2.2 },
-      { x: 696, y: 742, r: 16, color: '#ffffff', speed: 1.8, phase: 1.1 },
-      { x: 74, y: 816, r: 18, color: '#ffffff', speed: 2.2, phase: 2.7 },
-      { x: 562, y: 866, r: 17, color: '#ffe57f', speed: 2.4, phase: 0.3 },
-      { x: 182, y: 902, r: 14, color: '#ffe57f', speed: 1.7, phase: 1.9 },
+      { x: 698, y: 742, r: 16, color: '#ffffff', speed: 1.8, phase: 1.1 },
+      { x: 62, y: 816, r: 18, color: '#ffffff', speed: 2.2, phase: 2.7 },
+      { x: 688, y: 902, r: 16, color: '#ffe57f', speed: 2.4, phase: 0.3 },
     ];
+
+    const textTopY = isTall ? 445 : 515;
+    const textBotY = isTall ? 655 : 635;
 
     onImageReady(imgEl, () => {
       try {
@@ -665,8 +666,7 @@
         const cctx = centerTextCanvas.getContext('2d');
         const cimg = cctx.createImageData(W, H);
 
-        // Lock crisp white "META • GOOGLE • TIKTOK" band in the square center
-        for (let y = 515; y <= 635; y++) {
+        for (let y = textTopY; y <= textBotY; y++) {
           for (let x = 135; x <= W - 135; x++) {
             const idx = (y * W + x) * 4;
             const r = d[idx];
@@ -713,7 +713,6 @@
 
         ctx.drawImage(imgEl, 0, 0, W, H);
 
-        // 1. Liquid neon aurora shimmer STRICTLY inside the square ribbons (above & below text)
         ctx.save();
         ctx.beginPath();
         ctx.rect(SQ_X + 6, SQ_Y + 6, SQ_W - 12, SQ_H - 12);
@@ -721,7 +720,7 @@
         ctx.globalCompositeOperation = 'screen';
 
         const wave1X = W * 0.5 + Math.sin(animTime * 1.1) * 155;
-        const gTop = ctx.createRadialGradient(wave1X, SQ_Y + 125, 10, wave1X, SQ_Y + 125, 210);
+        const gTop = ctx.createRadialGradient(wave1X, SQ_Y + 135, 10, wave1X, SQ_Y + 135, 220);
         gTop.addColorStop(0, 'rgba(56, 239, 255, 0.24)');
         gTop.addColorStop(0.55, 'rgba(168, 85, 247, 0.14)');
         gTop.addColorStop(1, 'rgba(56, 239, 255, 0)');
@@ -729,35 +728,31 @@
         ctx.fillRect(SQ_X, SQ_Y, SQ_W, SQ_H);
 
         const wave2X = W * 0.5 - Math.sin(animTime * 0.95) * 155;
-        const gBot = ctx.createRadialGradient(wave2X, SQ_Y + SQ_H - 125, 10, wave2X, SQ_Y + SQ_H - 125, 210);
+        const gBot = ctx.createRadialGradient(wave2X, SQ_Y + SQ_H - 135, 10, wave2X, SQ_Y + SQ_H - 135, 220);
         gBot.addColorStop(0, 'rgba(244, 63, 180, 0.24)');
         gBot.addColorStop(0.55, 'rgba(34, 211, 238, 0.14)');
         gBot.addColorStop(1, 'rgba(244, 63, 180, 0)');
         ctx.fillStyle = gBot;
         ctx.fillRect(SQ_X, SQ_Y, SQ_W, SQ_H);
-
-        // Soft pulsing top ribbon glow behind the square
         ctx.restore();
 
         ctx.save();
         ctx.beginPath();
-        ctx.rect(0, 0, W, 300);
+        ctx.rect(0, 0, W, SQ_Y);
         ctx.clip();
         ctx.globalCompositeOperation = 'screen';
         const topShift = W * 0.55 + Math.cos(animTime * 0.9) * 140;
-        const gRib = ctx.createRadialGradient(topShift, 130, 15, topShift, 130, 230);
+        const gRib = ctx.createRadialGradient(topShift, 115, 15, topShift, 115, 220);
         gRib.addColorStop(0, 'rgba(45, 255, 210, 0.18)');
         gRib.addColorStop(1, 'rgba(45, 255, 210, 0)');
         ctx.fillStyle = gRib;
-        ctx.fillRect(0, 0, W, 300);
+        ctx.fillRect(0, 0, W, SQ_Y);
         ctx.restore();
 
-        // Keep center platform letters crisp on top
         if (hasMask && centerTextCanvas) {
           ctx.drawImage(centerTextCanvas, 0, 0);
         }
 
-        // 2. Twin neon comet glints orbiting smoothly along the square border
         const basePos = (animTime / 5.5) * PERIM;
         [
           { offset: 0, color: '110, 247, 255' },
@@ -781,7 +776,6 @@
           }
         });
 
-        // 3. Twinkling golden & white stars in the dark upper/side sky (bottom text 100% untouched!)
         renderTwinkles(ctx, twinkles, animTime);
 
         ctx.restore();
@@ -789,15 +783,15 @@
     };
   }
 
-  // ----- CARD 4: Peak Month Dial (Rotating radar sweep along tick ring + breathing aura + corner stars) -----
-  function attachPeakDialMotion(slideEl, imgEl) {
+  // ----- CARD 4 / 6 / 7: Peak Dial / Showroom Hits (Rotating radar sweep + breathing aura + corner stars) -----
+  function attachPeakDialMotion(slideEl, imgEl, cyFactor = 0.466) {
     const { ctx } = createSlideCanvas(slideEl);
     let ready = false;
     let hasMask = false;
     let centerSquareCanvas = null;
 
     const CX = W * 0.5;
-    const CY = H * 0.466; // Matches center of radial tick dial across templates
+    const CY = H * cyFactor;
 
     const twinkles = [
       { x: 266, y: 262, r: 14, color: '#ffffff', speed: 2.0, phase: 0.2 },
@@ -932,7 +926,7 @@
     let ready = false;
 
     const CX = W * 0.5;
-    const CY = 488; // Upper inner card emblem center across all 9 clients
+    const CY = 468; // Upper inner card emblem center across stacked-card templates
 
     const twinkles = [
       { x: 112, y: 120, r: 15, color: '#ffffff', speed: 2.0, phase: 0.3 },
@@ -976,10 +970,10 @@
 
         ctx.drawImage(imgEl, 0, 0, W, H);
 
-        // 1. Expanding prism rings & soft golden shimmer STRICTLY inside upper emblem area (y: 245..725)
+        // 1. Expanding prism rings & soft golden shimmer STRICTLY inside upper emblem area (y: 230..695)
         ctx.save();
         ctx.beginPath();
-        ctx.rect(115, 245, W - 230, 480);
+        ctx.rect(115, 230, W - 230, 465);
         ctx.clip();
         ctx.globalCompositeOperation = 'screen';
 
@@ -1047,8 +1041,10 @@
   function attachMotionByType(type, slideEl, imgEl) {
     if (type === 'cover26') return attachCover26Motion(slideEl, imgEl);
     if (type === 'campaigns') return attachCampaignsMotion(slideEl, imgEl);
-    if (type === 'channels') return attachChannelsMotion(slideEl, imgEl);
-    if (type === 'peak') return attachPeakDialMotion(slideEl, imgEl);
+    if (type === 'channels') return attachChannelsMotion(slideEl, imgEl, false);
+    if (type === 'channelsTall') return attachChannelsMotion(slideEl, imgEl, true);
+    if (type === 'peak') return attachPeakDialMotion(slideEl, imgEl, 0.466);
+    if (type === 'showroomHits') return attachPeakDialMotion(slideEl, imgEl, 0.495);
     if (type === 'finale') return attachFinaleMotion(slideEl, imgEl);
     return null;
   }
