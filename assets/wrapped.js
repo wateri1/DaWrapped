@@ -1045,6 +1045,7 @@
     if (type === 'channelsTall') return attachChannelsMotion(slideEl, imgEl, true);
     if (type === 'peak') return attachPeakDialMotion(slideEl, imgEl, 0.466);
     if (type === 'showroomHits') return attachPeakDialMotion(slideEl, imgEl, 0.495);
+    if (type === 'showroomHitsHigh') return attachPeakDialMotion(slideEl, imgEl, 0.435);
     if (type === 'finale') return attachFinaleMotion(slideEl, imgEl);
     return null;
   }
