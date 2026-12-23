@@ -1180,20 +1180,20 @@ section {
 
 .zine-footer {
   border-top: 1px solid var(--line);
-  padding: 32px 0 48px;
+  padding: 32px 0 44px;
 }
 
 .footer-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
+  justify-content: center;
+  text-align: center;
 }
 
 .footer-brand {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 18px;
   flex-wrap: wrap;
 }
@@ -1207,31 +1207,6 @@ section {
 .footer-note {
   font-size: var(--fs-sm);
   color: var(--ink-muted);
-}
-
-.footer-actions {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.footer-top-link {
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  color: var(--ink-muted);
-  transition: color 180ms var(--ease-out);
-}
-
-.footer-top-link:hover {
-  color: var(--ink);
-}
-
-.toast-live {
-  text-align: center;
-  min-height: 22px;
-  margin-top: 12px;
-  font-size: var(--fs-sm);
-  color: var(--gold-hi);
 }
 
 /* ==========================================================================

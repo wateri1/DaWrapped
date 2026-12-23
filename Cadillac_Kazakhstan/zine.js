@@ -183,24 +183,4 @@
       }
     });
   }
-
-  /* ===== 6. Копирование ссылки ===== */
-  const copyBtn = document.getElementById('btn-copy-link');
-  const toastEl = document.getElementById('copy-toast');
-  let toastTimer = null;
-
-  if (copyBtn && toastEl) {
-    copyBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-        toastEl.textContent = 'Ссылка скопирована.';
-      } catch {
-        toastEl.textContent = 'Скопируйте адрес из строки браузера.';
-      }
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toastEl.textContent = '';
-      }, 2800);
-    });
-  }
 })();
