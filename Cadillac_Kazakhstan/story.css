@@ -542,6 +542,18 @@ article[id] {
   border-top: 0;
 }
 
+.chapter-spread.is-text-only {
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: end;
+}
+
+.chapter-figures-panel {
+  margin-top: 0;
+  padding: 28px 32px;
+  border-top: 1px solid var(--gold);
+  background: var(--surface);
+}
+
 .chapter-spread.is-reversed .chapter-copy {
   order: 2;
 }
@@ -913,6 +925,19 @@ article[id] {
   .chapter-spread .chapter-copy,
   .chapter-spread.is-reversed .chapter-copy {
     order: 2;
+  }
+
+  /* В главе без фото на мобильном сначала идёт текст, затем цифры */
+  .chapter-spread.is-text-only .chapter-copy {
+    order: 1;
+  }
+
+  .chapter-spread.is-text-only .chapter-figures-panel {
+    order: 2;
+    margin-top: 4px;
+    padding: 18px 0 0;
+    border-top: 1px solid var(--line);
+    background: transparent;
   }
 
   .catalog-row {
