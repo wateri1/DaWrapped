@@ -1,27 +1,63 @@
 /* ==========================================================================
    Cadillac Kazakhstan × DA agency (2026) — Collector's Book / Gallery Edition
-   Rolls-Royce × Architectural Digest aesthetic
    Pure White (#FFFFFF) · Museum Stone (#F7F6F3) · Deep Charcoal (#141414)
-   Muted Champagne Gold (#A88952) · Sharp architectural geometry (0px–2px)
+   Muted Champagne Gold (#A88952) · Evolventa (Cyrillic) + Syncopate (Brand Display)
    ========================================================================== */
+
+@font-face {
+  font-family: 'Evolventa';
+  src:
+    url('./fonts/Evolventa-Regular.woff') format('woff'),
+    url('./fonts/Evolventa-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Evolventa';
+  src:
+    url('./fonts/Evolventa-Bold.woff') format('woff'),
+    url('./fonts/Evolventa-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Evolventa';
+  src: url('./fonts/Evolventa-Oblique.woff') format('woff');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Evolventa';
+  src: url('./fonts/Evolventa-BoldOblique.woff') format('woff');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
 
 :root {
   --bg: #ffffff;
   --surface: #f7f6f3;
   --ink: #141414;
-  --ink-muted: #595959;
-  --ink-soft: #7d7d7d;
+  --ink-muted: #555555;
+  --ink-soft: #7a7a7a;
   --line: #e6e3dc;
   --gold: #a88952;
   --gold-deep: #856a39;
 
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Golos Text', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Brand display matches wide geometric Cadillac Gothic aesthetic (NEW ESCALADE) */
+  --font-brand: 'Syncopate', 'Evolventa', sans-serif;
+  /* Evolventa for all Russian words, editorial headings, and body text */
+  --font-sans: 'Evolventa', -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* 3-ступенчатая книжная типографика (выше hero H1 живёт отдельно) */
-  --fs-heading: clamp(2rem, 3.3vw, 3rem);
+  --fs-heading: clamp(1.85rem, 3vw, 2.65rem);
   --fs-body: 1rem;
-  --fs-sm: 0.84rem;
+  --fs-sm: 0.85rem;
 
   --container: 1200px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -84,7 +120,7 @@ button {
   padding: 12px 18px;
   background: var(--ink);
   color: var(--bg);
-  font-weight: 600;
+  font-weight: 700;
   z-index: 100;
 }
 
@@ -131,10 +167,10 @@ article[id] {
 }
 
 .brand-title {
-  font-family: var(--font-serif);
-  font-size: 1.35rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  font-family: var(--font-brand);
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -146,9 +182,9 @@ article[id] {
 }
 
 .book-nav a {
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-muted);
   transition: color 180ms var(--ease);
@@ -159,13 +195,12 @@ article[id] {
   color: var(--gold-deep);
 }
 
-/* Мобильная лента навигации (скрыта на десктопе, липкая на телефоне) */
 .mobile-ribbon {
   display: none;
 }
 
 /* ==========================================================================
-   Hero — Коллекционная обложка с панорамной фотографией
+   Hero — Обложка с широкой фирменной типографикой Cadillac
    ========================================================================== */
 
 .book-hero {
@@ -179,30 +214,32 @@ article[id] {
 }
 
 .editorial-note {
-  font-size: 0.8125rem;
-  letter-spacing: 0.2em;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--gold-deep);
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .hero-title {
   margin: 0 auto 20px;
-  font-family: var(--font-serif);
-  font-size: clamp(2.85rem, 5.6vw, 4.75rem);
-  font-weight: 500;
-  line-height: 0.98;
-  letter-spacing: -0.015em;
+  font-family: var(--font-brand);
+  font-size: clamp(2.15rem, 5.2vw, 4.1rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-indent: 0.22em;
   color: var(--ink);
-  max-width: 22ch;
-  text-wrap: balance;
 }
 
 .hero-lead {
   margin: 0 auto;
-  max-width: 54ch;
-  font-size: 1.0625rem;
+  max-width: 52ch;
+  font-size: 1.05rem;
+  line-height: 1.65;
   color: var(--ink-muted);
+  text-wrap: balance;
 }
 
 .hero-panorama {
@@ -215,20 +252,20 @@ article[id] {
 }
 
 .hero-panorama img {
-  object-position: center 46%;
+  object-position: center 48%;
 }
 
 /* ==========================================================================
-   Shared Book Typography
+   Shared Book Typography (Evolventa)
    ========================================================================== */
 
 .section-heading {
   margin: 0 0 20px;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: var(--fs-heading);
-  font-weight: 500;
-  line-height: 1.06;
-  letter-spacing: -0.01em;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
   color: var(--ink);
   text-wrap: balance;
 }
@@ -254,7 +291,7 @@ article[id] {
   width: 56px;
   height: 1px;
   background: var(--gold);
-  margin: 30px 0;
+  margin: 28px 0;
 }
 
 .gallery-frame {
@@ -263,12 +300,12 @@ article[id] {
   background: #eceae4;
 }
 
-.frame-tall {
-  aspect-ratio: 3 / 4;
-}
-
 .frame-landscape {
   aspect-ratio: 3 / 2;
+}
+
+.frame-duo {
+  aspect-ratio: 4 / 3;
 }
 
 .frame-cabin {
@@ -277,7 +314,7 @@ article[id] {
 }
 
 /* ==========================================================================
-   Вступление — Музейный камень #F7F6F3 + Парный разворот
+   Вступление — Семь месяцев вместе + Визуализация пути с Cadillac на дороге
    ========================================================================== */
 
 .intro-spread {
@@ -289,8 +326,8 @@ article[id] {
 
 .spread-grid {
   display: grid;
-  grid-template-columns: 0.96fr 1.04fr;
-  gap: clamp(36px, 6vw, 80px);
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: clamp(36px, 6vw, 76px);
   align-items: center;
 }
 
@@ -302,29 +339,140 @@ article[id] {
 }
 
 .intro-metrics dd {
-  margin: 0 0 4px;
-  font-family: var(--font-serif);
-  font-size: clamp(2.1rem, 3.4vw, 2.8rem);
-  font-weight: 600;
-  line-height: 1;
+  margin: 0 0 6px;
+  font-family: var(--font-sans);
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   color: var(--ink);
 }
 
 .intro-metrics dt {
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-soft);
 }
 
-.intro-diptych {
+/* Архитектурная пластина маршрута «Путь 2026» */
+.journey-plate {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.journey-car-frame {
+  margin: 0;
+  width: 100%;
+  aspect-ratio: 1080 / 551;
+  background: #141414;
+  overflow: hidden;
+}
+
+.journey-car-frame img {
+  object-position: center center;
+}
+
+.journey-road-panel {
+  position: relative;
+  padding: 0 24px 22px;
+  background: linear-gradient(180deg, #f3f1ec 0%, #ffffff 100%);
+  border-top: 1px solid var(--line);
+}
+
+.journey-road-svg {
+  display: block;
+  width: 100%;
+  height: 76px;
+}
+
+.journey-caption-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: -10px;
+  margin-bottom: 14px;
+}
+
+.journey-brand-tag {
+  font-family: var(--font-brand);
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  color: var(--gold-deep);
+}
+
+.journey-cities {
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.journey-stops {
+  position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  padding-top: 14px;
+}
+
+.journey-stops::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 7%;
+  right: 7%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--line), var(--gold), var(--line));
+}
+
+.journey-stop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  transition: color 180ms var(--ease);
+}
+
+.journey-stop::before {
+  content: '';
+  position: absolute;
+  top: -13px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1.5px solid var(--ink-soft);
+  transition: background-color 180ms var(--ease), border-color 180ms var(--ease), transform 180ms var(--ease);
+}
+
+.journey-stop.is-gold {
+  color: var(--gold-deep);
+  font-weight: 700;
+}
+
+.journey-stop.is-gold::before {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.journey-stop:hover {
+  color: var(--ink);
+}
+
+.journey-stop:hover::before {
+  border-color: var(--gold-deep);
+  transform: scale(1.25);
 }
 
 /* ==========================================================================
-   Тонкая линейка навигации по 7 месяцам
+   Тонкая линейка навигации по 7 месяцам (Десктоп)
    ========================================================================== */
 
 .chapter-index-bar {
@@ -347,9 +495,9 @@ article[id] {
 }
 
 .chapter-index-inner a {
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-muted);
   white-space: nowrap;
@@ -368,12 +516,12 @@ article[id] {
    ========================================================================== */
 
 .chronicle-section {
-  padding: clamp(68px, 8vw, 112px) 0;
+  padding: clamp(24px, 3vw, 44px) 0 clamp(64px, 8vw, 108px);
   background: var(--bg);
 }
 
 .section-intro {
-  margin-bottom: clamp(44px, 6vw, 72px);
+  margin-bottom: clamp(40px, 5.5vw, 64px);
 }
 
 .chapters-stack {
@@ -386,8 +534,12 @@ article[id] {
   grid-template-columns: 0.92fr 1.08fr;
   gap: clamp(32px, 5.5vw, 76px);
   align-items: center;
-  padding: clamp(44px, 6vw, 76px) 0;
+  padding: clamp(44px, 6vw, 74px) 0;
   border-top: 1px solid var(--line);
+}
+
+.chapter-spread.is-first {
+  border-top: 0;
 }
 
 .chapter-spread.is-reversed .chapter-copy {
@@ -399,8 +551,8 @@ article[id] {
 }
 
 .chapter-meta {
-  font-size: 0.8125rem;
-  font-weight: 500;
+  font-size: 0.78rem;
+  font-weight: 400;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -413,10 +565,11 @@ article[id] {
 
 .chapter-heading {
   margin: 0 0 20px;
-  font-family: var(--font-serif);
-  font-size: clamp(1.85rem, 2.8vw, 2.55rem);
-  font-weight: 500;
-  line-height: 1.08;
+  font-family: var(--font-sans);
+  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
   color: var(--ink);
   text-wrap: balance;
 }
@@ -431,8 +584,8 @@ article[id] {
 }
 
 .chapter-figures dt {
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-soft);
   margin-bottom: 6px;
@@ -440,21 +593,22 @@ article[id] {
 
 .chapter-figures dd {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 2.3vw, 1.95rem);
-  font-weight: 600;
-  line-height: 1;
+  font-family: var(--font-sans);
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   color: var(--ink);
 }
 
 .chapter-duo-frames {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 18px;
+  gap: 16px;
 }
 
 /* ==========================================================================
-   Каталог результатов рекламных серий (строгий аукционный индекс)
+   Каталог результатов рекламных серий
    ========================================================================== */
 
 .results-section {
@@ -501,10 +655,10 @@ article[id] {
 }
 
 .catalog-name {
-  font-family: var(--font-serif);
-  font-size: 1.45rem;
-  font-weight: 600;
-  line-height: 1.15;
+  font-family: var(--font-sans);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
   color: var(--ink);
 }
 
@@ -523,10 +677,10 @@ article[id] {
 }
 
 .catalog-primary {
-  font-family: var(--font-serif);
-  font-size: 1.65rem;
-  font-weight: 600;
-  line-height: 1.05;
+  font-family: var(--font-sans);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.1;
   color: var(--gold-deep);
 }
 
@@ -536,153 +690,12 @@ article[id] {
 }
 
 /* ==========================================================================
-   Итоги года + Архитектурный график + Золотой блок шоурумов
-   ========================================================================== */
-
-.totals-section {
-  padding: clamp(68px, 8vw, 112px) 0;
-  background: var(--bg);
-}
-
-.architectural-chart {
-  padding: clamp(24px, 3.5vw, 44px);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  margin-bottom: 48px;
-}
-
-.arch-bars {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: clamp(10px, 2.2vw, 28px);
-  align-items: end;
-}
-
-.arch-col {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-
-.arch-val {
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.arch-col.is-peak .arch-val {
-  color: var(--gold-deep);
-}
-
-.arch-track {
-  width: 100%;
-  height: 168px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  border-bottom: 1px solid var(--line);
-}
-
-.arch-fill {
-  width: 100%;
-  max-width: 44px;
-  background: #23262b;
-  transition: height 480ms var(--ease);
-}
-
-.arch-col.is-peak .arch-fill {
-  background: var(--gold);
-}
-
-.arch-month {
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-}
-
-.arch-month-short {
-  display: none;
-}
-
-.grand-ledger {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 28px;
-  padding: 36px 0;
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 56px;
-}
-
-.ledger-cell {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.ledger-num {
-  font-family: var(--font-serif);
-  font-size: clamp(2.1rem, 3.8vw, 3.3rem);
-  font-weight: 600;
-  line-height: 0.98;
-  color: var(--ink);
-}
-
-.ledger-lbl {
-  font-size: 0.78rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-}
-
-.showroom-vault {
-  display: grid;
-  grid-template-columns: 1.3fr 0.7fr;
-  gap: 40px;
-  align-items: center;
-  padding: clamp(28px, 4vw, 52px);
-  background: var(--surface);
-  border: 1px solid var(--gold);
-}
-
-.vault-heading {
-  margin: 0 0 14px;
-  font-family: var(--font-serif);
-  font-size: clamp(1.75rem, 2.7vw, 2.4rem);
-  font-weight: 500;
-  line-height: 1.1;
-  color: var(--ink);
-}
-
-.vault-figure {
-  border-left: 1px solid var(--gold);
-  padding-left: 32px;
-}
-
-.vault-num {
-  font-family: var(--font-serif);
-  font-size: clamp(3rem, 5.2vw, 4.6rem);
-  font-weight: 600;
-  line-height: 0.92;
-  color: var(--gold-deep);
-  margin-bottom: 10px;
-}
-
-.vault-sub {
-  font-size: var(--fs-sm);
-  color: var(--ink-muted);
-}
-
-/* ==========================================================================
-   Финальное пожелание на 2027 год (светлый торжественный разворот)
+   Финальное пожелание на 2027 год (белый галерейный разворот)
    ========================================================================== */
 
 .wishes-section {
   padding: clamp(68px, 8vw, 112px) 0;
-  background: var(--surface);
-  border-top: 1px solid var(--line);
+  background: var(--bg);
 }
 
 .wishes-grid {
@@ -694,12 +707,22 @@ article[id] {
 
 .wishes-heading {
   margin: 0 0 24px;
-  font-family: var(--font-serif);
-  font-size: clamp(2.2rem, 4vw, 3.5rem);
-  font-weight: 500;
-  line-height: 1.04;
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 3.3vw, 2.85rem);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -0.015em;
   color: var(--ink);
   text-wrap: balance;
+}
+
+.brand-inline {
+  display: inline-block;
+  font-family: var(--font-brand);
+  font-size: 0.68em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  vertical-align: baseline;
 }
 
 .wishes-sign {
@@ -708,7 +731,7 @@ article[id] {
   gap: 18px;
   flex-wrap: wrap;
   font-size: var(--fs-sm);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-muted);
 }
@@ -731,7 +754,7 @@ article[id] {
    ========================================================================== */
 
 .book-footer {
-  background: var(--bg);
+  background: var(--surface);
   border-top: 1px solid var(--line);
   padding: 28px 0 40px;
 }
@@ -775,9 +798,9 @@ article[id] {
 
 .dialog-head h3 {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: 1.5rem;
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-size: 1.2rem;
+  font-weight: 700;
 }
 
 .dialog-close {
@@ -813,7 +836,7 @@ article[id] {
 }
 
 /* ==========================================================================
-   Responsive (Планшет и Мобильный 390×844 — журнальная мобильная версия)
+   Responsive (Планшет и Мобильный 390×844)
    ========================================================================== */
 
 @media (max-width: 960px) {
@@ -828,8 +851,8 @@ article[id] {
   }
 
   .brand-title {
-    font-size: 1.15rem;
-    letter-spacing: 0.18em;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
   }
 
   .mobile-ribbon {
@@ -849,9 +872,9 @@ article[id] {
   }
 
   .mobile-ribbon a {
-    font-size: 0.76rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
+    font-size: 0.74rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--ink-soft);
     white-space: nowrap;
@@ -872,12 +895,11 @@ article[id] {
 
   .spread-grid,
   .chapter-spread,
-  .showroom-vault,
   .wishes-grid {
     grid-template-columns: 1fr;
   }
 
-  /* На телефоне сначала идёт эффектное фото главы, затем текст — журнальный ритм */
+  /* На телефоне сначала эффектное фото главы, затем текст */
   .chapter-spread {
     gap: 24px;
     padding: 36px 0;
@@ -911,7 +933,7 @@ article[id] {
   }
 
   .catalog-name {
-    font-size: 1.25rem;
+    font-size: 1.05rem;
   }
 
   .catalog-metrics {
@@ -923,19 +945,7 @@ article[id] {
   }
 
   .catalog-primary {
-    font-size: 1.35rem;
-  }
-
-  .grand-ledger {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px 16px;
-  }
-
-  .vault-figure {
-    border-left: 0;
-    border-top: 1px solid var(--gold);
-    padding-left: 0;
-    padding-top: 22px;
+    font-size: 1.18rem;
   }
 }
 
@@ -955,19 +965,21 @@ article[id] {
   }
 
   .editorial-note {
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     letter-spacing: 0.14em;
     line-height: 1.45;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
   }
 
   .hero-title {
-    font-size: clamp(2.35rem, 10.5vw, 3.1rem);
+    font-size: clamp(1.85rem, 8.8vw, 2.55rem);
+    letter-spacing: 0.18em;
+    text-indent: 0.18em;
     margin-bottom: 14px;
   }
 
   .hero-lead {
-    font-size: 0.95rem;
+    font-size: 0.94rem;
     line-height: 1.58;
   }
 
@@ -975,7 +987,6 @@ article[id] {
     margin-bottom: 24px;
   }
 
-  /* Выводим панорамную обложку от края до края на телефоне */
   .hero-panorama {
     width: calc(100% + 36px);
     margin-inline: -18px;
@@ -983,11 +994,13 @@ article[id] {
   }
 
   .intro-spread,
-  .chronicle-section,
   .results-section,
-  .totals-section,
   .wishes-section {
-    padding: 48px 0;
+    padding: 46px 0;
+  }
+
+  .chronicle-section {
+    padding: 12px 0 46px;
   }
 
   .section-intro {
@@ -995,12 +1008,12 @@ article[id] {
   }
 
   .section-heading {
-    font-size: clamp(1.85rem, 7.8vw, 2.3rem);
+    font-size: clamp(1.65rem, 7vw, 2.05rem);
     margin-bottom: 14px;
   }
 
   .chapter-heading {
-    font-size: clamp(1.65rem, 6.8vw, 2rem);
+    font-size: clamp(1.45rem, 6vw, 1.8rem);
     margin-bottom: 14px;
   }
 
@@ -1014,24 +1027,64 @@ article[id] {
   }
 
   .intro-metrics dd {
-    font-size: 1.55rem;
+    font-size: 1.32rem;
     white-space: nowrap;
   }
 
   .intro-metrics dt {
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     letter-spacing: 0.05em;
     line-height: 1.3;
   }
 
-  .intro-diptych,
-  .chapter-duo-frames {
-    gap: 10px;
+  .journey-plate {
+    width: calc(100% + 36px);
+    margin-inline: -18px;
+    border-left: 0;
+    border-right: 0;
+  }
+
+  .journey-road-panel {
+    padding: 0 16px 18px;
+  }
+
+  .journey-road-svg {
+    height: 60px;
+  }
+
+  .journey-caption-row {
+    margin-top: -6px;
+    margin-bottom: 12px;
+  }
+
+  .journey-brand-tag {
+    font-size: 0.58rem;
+    letter-spacing: 0.14em;
+  }
+
+  .journey-cities {
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+  }
+
+  .journey-stop {
+    font-size: 0.64rem;
   }
 
   .frame-landscape {
     width: calc(100% + 36px);
     margin-inline: -18px;
+    aspect-ratio: 3 / 2;
+  }
+
+  .chapter-duo-frames {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    width: calc(100% + 36px);
+    margin-inline: -18px;
+  }
+
+  .frame-duo {
     aspect-ratio: 3 / 2;
   }
 
@@ -1048,76 +1101,17 @@ article[id] {
   }
 
   .chapter-figures dt {
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     letter-spacing: 0.05em;
   }
 
   .chapter-figures dd {
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     white-space: nowrap;
   }
 
-  .architectural-chart {
-    padding: 20px 14px;
-    margin-bottom: 32px;
-  }
-
-  .arch-bars {
-    gap: 6px;
-  }
-
-  .arch-track {
-    height: 132px;
-  }
-
-  .arch-fill {
-    max-width: 28px;
-  }
-
-  .arch-val {
-    font-size: 0.72rem;
-  }
-
-  .arch-month-full {
-    display: none;
-  }
-
-  .arch-month-short {
-    display: inline;
-  }
-
-  .arch-month {
-    font-size: 0.72rem;
-    letter-spacing: 0.04em;
-  }
-
-  /* Крупная первая цифра 13 159 644 на всю ширину, чтобы не сжималась в 2 колонки */
-  .grand-ledger {
-    padding: 26px 0;
-    margin-bottom: 36px;
-  }
-
-  .grand-ledger .ledger-cell:first-child {
-    grid-column: 1 / -1;
-    padding-bottom: 16px;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .ledger-num {
-    font-size: clamp(1.85rem, 8vw, 2.5rem);
-  }
-
-  .showroom-vault {
-    padding: 24px 20px;
-    gap: 22px;
-  }
-
-  .vault-num {
-    font-size: 2.8rem;
-  }
-
   .wishes-heading {
-    font-size: clamp(1.95rem, 8.2vw, 2.5rem);
+    font-size: clamp(1.65rem, 7vw, 2.15rem);
     margin-bottom: 16px;
   }
 
