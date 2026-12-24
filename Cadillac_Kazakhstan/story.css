@@ -927,7 +927,12 @@ article[id] {
     order: 2;
   }
 
-  /* В главе без фото на мобильном сначала идёт текст, затем цифры */
+  /* В главе без фото на мобильном 1 колонка: сначала текст, затем цифры */
+  .chapter-spread.is-text-only {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
   .chapter-spread.is-text-only .chapter-copy {
     order: 1;
   }
