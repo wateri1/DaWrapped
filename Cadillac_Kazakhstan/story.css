@@ -482,6 +482,37 @@ article[id] {
   aspect-ratio: 3 / 4;
 }
 
+.photo-landscape {
+  aspect-ratio: 3 / 2;
+}
+
+/* ==========================================================================
+   Образ жизни (реальная фотосессия владельцев Cadillac)
+   ========================================================================== */
+
+.lifestyle-section {
+  padding: 0 0 88px;
+}
+
+.lifestyle-head {
+  margin-bottom: 32px;
+}
+
+.lifestyle-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.lifestyle-photo {
+  margin: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  background: var(--surface-warm);
+}
+
 .chapter-duo {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -811,6 +842,7 @@ article[id] {
 
   .intro-grid,
   .chapter-row,
+  .lifestyle-grid,
   .showroom-banner,
   .wishes-card {
     grid-template-columns: 1fr;
