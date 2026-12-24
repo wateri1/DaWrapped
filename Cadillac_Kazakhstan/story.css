@@ -355,6 +355,10 @@ article[id] {
   color: var(--ink);
 }
 
+.intro-metrics dd.is-gold {
+  color: var(--gold-deep);
+}
+
 .intro-metrics dt {
   font-size: 0.74rem;
   letter-spacing: 0.1em;
