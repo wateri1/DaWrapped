@@ -243,10 +243,9 @@ article[id] {
 }
 
 .hero-panorama {
-  margin: 0;
+  margin: 0 auto;
   width: 100%;
   aspect-ratio: 16 / 9;
-  max-height: 640px;
   overflow: hidden;
   background: var(--surface);
 }
@@ -296,6 +295,7 @@ article[id] {
 
 .gallery-frame {
   margin: 0;
+  width: 100%;
   overflow: hidden;
   background: #eceae4;
 }
@@ -304,13 +304,20 @@ article[id] {
   aspect-ratio: 3 / 2;
 }
 
+.frame-wide {
+  aspect-ratio: 16 / 9;
+}
+
+.frame-square {
+  aspect-ratio: 1 / 1;
+}
+
 .frame-duo {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 2;
 }
 
 .frame-cabin {
   aspect-ratio: 4 / 5;
-  max-height: 560px;
 }
 
 /* ==========================================================================
@@ -755,8 +762,8 @@ article[id] {
 
 .wishes-video-frame {
   margin: 0;
+  width: 100%;
   aspect-ratio: 3 / 4;
-  max-height: 600px;
   overflow: hidden;
   background: #141414;
 }
@@ -865,6 +872,7 @@ article[id] {
   .brand-title {
     font-size: 0.78rem;
     letter-spacing: 0.2em;
+    text-indent: 0.2em;
   }
 
   .mobile-ribbon {
@@ -1020,7 +1028,7 @@ article[id] {
   .hero-panorama {
     width: calc(100% + 36px);
     margin-inline: -18px;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 3 / 2;
   }
 
   .intro-spread,
@@ -1101,10 +1109,28 @@ article[id] {
     font-size: 0.64rem;
   }
 
-  .frame-landscape {
+  .frame-landscape,
+  .frame-wide,
+  .frame-square,
+  .frame-cabin {
     width: calc(100% + 36px);
     margin-inline: -18px;
+  }
+
+  .frame-landscape {
     aspect-ratio: 3 / 2;
+  }
+
+  .frame-wide {
+    aspect-ratio: 16 / 9;
+  }
+
+  .frame-square {
+    aspect-ratio: 1 / 1;
+  }
+
+  .frame-cabin {
+    aspect-ratio: 4 / 5;
   }
 
   .chapter-duo-frames {
@@ -1115,12 +1141,8 @@ article[id] {
   }
 
   .frame-duo {
+    width: 100%;
     aspect-ratio: 3 / 2;
-  }
-
-  .frame-cabin {
-    aspect-ratio: 4 / 5;
-    max-height: 440px;
   }
 
   .chapter-figures {
@@ -1149,7 +1171,6 @@ article[id] {
     width: calc(100% + 36px);
     margin-inline: -18px;
     aspect-ratio: 4 / 5;
-    max-height: 460px;
   }
 
   .wishes-video-frame video {
