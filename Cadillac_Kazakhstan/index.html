@@ -35,6 +35,21 @@
         <a href="#wishes">2027</a>
       </nav>
     </div>
+
+    <!-- Мобильная липкая лента быстрого перехода по главам -->
+    <nav class="mobile-ribbon" aria-label="Быстрый переход по разделам">
+      <a href="#intro" data-section="intro">О годе</a>
+      <a href="#m-june" data-section="m-june">Июнь</a>
+      <a href="#m-july" data-section="m-july">Июль</a>
+      <a href="#m-aug" data-section="m-aug">Август</a>
+      <a href="#m-sep" data-section="m-sep">Сентябрь</a>
+      <a href="#m-oct" data-section="m-oct">Октябрь</a>
+      <a href="#m-nov" data-section="m-nov">Ноябрь</a>
+      <a href="#m-dec" data-section="m-dec">Декабрь</a>
+      <a href="#results" data-section="results">Серии</a>
+      <a href="#totals" data-section="totals">Итоги</a>
+      <a href="#wishes" data-section="wishes">2027</a>
+    </nav>
   </header>
 
   <main id="main-content">
@@ -508,13 +523,13 @@
       salesCount: null,
       salesLabel: 'выданных автомобилей Cadillac за период совместной работы',
       months: [
-        { label: 'Июнь', value: 663, peak: false },
-        { label: 'Июль', value: 1361, peak: true },
-        { label: 'Август', value: 992, peak: false },
-        { label: 'Сентябрь', value: 843, peak: false },
-        { label: 'Октябрь', value: 1012, peak: false },
-        { label: 'Ноябрь', value: 1078, peak: false },
-        { label: 'Декабрь', value: 824, peak: false }
+        { label: 'Июнь', short: 'Июн', value: 663, peak: false },
+        { label: 'Июль', short: 'Июл', value: 1361, peak: true },
+        { label: 'Август', short: 'Авг', value: 992, peak: false },
+        { label: 'Сентябрь', short: 'Сен', value: 843, peak: false },
+        { label: 'Октябрь', short: 'Окт', value: 1012, peak: false },
+        { label: 'Ноябрь', short: 'Ноя', value: 1078, peak: false },
+        { label: 'Декабрь', short: 'Дек', value: 824, peak: false }
       ]
     };
   </script>

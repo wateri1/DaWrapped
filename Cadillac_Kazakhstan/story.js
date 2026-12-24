@@ -39,17 +39,43 @@
       .map((m) => {
         const pct = Math.max(18, Math.round((m.value / maxVal) * 100));
         const formatted = m.value.toLocaleString('ru-RU');
+        const shortLbl = m.short || m.label.slice(0, 3);
         return `
           <div class="arch-col${m.peak ? ' is-peak' : ''}">
             <span class="arch-val">${formatted}</span>
             <div class="arch-track">
               <div class="arch-fill" style="height: ${pct}%;"></div>
             </div>
-            <span class="arch-month">${m.label}</span>
+            <span class="arch-month arch-month-full">${m.label}</span>
+            <span class="arch-month arch-month-short" aria-hidden="true">${shortLbl}</span>
           </div>
         `;
       })
       .join('');
+  }
+
+  /* 2b. Подсветка активной главы в мобильной ленте при скролле */
+  const ribbonLinks = Array.from(document.querySelectorAll('.mobile-ribbon a[data-section]'));
+  if (ribbonLinks.length && 'IntersectionObserver' in window) {
+    ribbonLinks[0].classList.add('is-active');
+    const linkById = new Map(ribbonLinks.map((a) => [a.dataset.section, a]));
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        if (window.scrollY < 40) return;
+        const visible = entries.find((entry) => entry.isIntersecting);
+        if (!visible) return;
+        const activeLink = linkById.get(visible.target.id);
+        if (!activeLink) return;
+        ribbonLinks.forEach((a) => a.classList.toggle('is-active', a === activeLink));
+        activeLink.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      },
+      { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 }
+    );
+
+    ribbonLinks.forEach((a) => {
+      const target = document.getElementById(a.dataset.section);
+      if (target) sectionObserver.observe(target);
+    });
   }
 
   /* 3. Просмотр исходного рекламного креатива по клику из каталога */
